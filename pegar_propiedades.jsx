@@ -2,7 +2,7 @@
  * Script: Pegar Propiedades de Grupo
  * Descripción: Aplica las propiedades copiadas previamente a un grupo seleccionado
  * Versión: 1.0
- * Autor: Script para Adobe Illustrator 2024
+ * Autor: Derpmagician para Adobe Illustrator 2024
  */
 
 // Función principal para pegar propiedades
@@ -46,8 +46,11 @@ function pegarPropiedadesGrupo() {
         }
 
         // Mostrar mensaje de confirmación
+        var centroX = grupoDestino.left + (grupoDestino.width / 2);
+        var centroY = grupoDestino.top - (grupoDestino.height / 2);
+        
         var mensaje = "Propiedades aplicadas exitosamente:\n\n" +
-                     "Nueva posición: X=" + Math.round(grupoDestino.left) + ", Y=" + Math.round(grupoDestino.top) + "\n" +
+                     "Nueva posición (centro): X=" + Math.round(centroX) + ", Y=" + Math.round(centroY) + "\n" +
                      "Nuevo tamaño: Anchura=" + Math.round(grupoDestino.width) + ", Altura=" + Math.round(grupoDestino.height);
 
         if (propiedades.texto && propiedades.texto.encontrado) {
@@ -97,9 +100,20 @@ function aplicarPropiedadesPosicionTamaño(grupo, propiedades) {
             grupo.resize(escalaX * 100, escalaY * 100, true, true, true, true, 100, Transformation.TOPLEFT);
         }
 
-        // Aplicar nueva posición
-        grupo.left = propiedades.posicion.x;
-        grupo.top = propiedades.posicion.y;
+        // Calcular la nueva posición basada en el centro del grupo
+        // Si las propiedades tienen coordenadas del centro (nueva versión)
+        if (propiedades.posicion.left !== undefined && propiedades.posicion.top !== undefined) {
+            // Calcular la posición left/top basada en las coordenadas del centro
+            var nuevoLeft = propiedades.posicion.x - (grupo.width / 2);
+            var nuevoTop = propiedades.posicion.y + (grupo.height / 2);
+            
+            grupo.left = nuevoLeft;
+            grupo.top = nuevoTop;
+        } else {
+            // Compatibilidad con versión anterior (coordenadas eran left/top)
+            grupo.left = propiedades.posicion.x;
+            grupo.top = propiedades.posicion.y;
+        }
 
     } catch (error) {
         throw new Error("Error aplicando posición y tamaño: " + error.toString());

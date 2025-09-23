@@ -2,7 +2,7 @@
  * Script: Copiar Propiedades de Grupo
  * Descripción: Copia las propiedades de posición, tamaño y formato de texto de un grupo seleccionado
  * Versión: 1.0
- * Autor: Script para Adobe Illustrator 2024
+ * Autor: Derpmagician para Adobe Illustrator 2024
  */
 
 // Función principal para copiar propiedades
@@ -30,12 +30,18 @@ function copiarPropiedadesGrupo() {
             return;
         }
 
+        // Calcular el centro del grupo (como lo muestra Illustrator en la interfaz)
+        var centroX = grupoSeleccionado.left + (grupoSeleccionado.width / 2);
+        var centroY = grupoSeleccionado.top - (grupoSeleccionado.height / 2);
+        
         // Crear objeto con las propiedades del grupo
         var propiedades = {
             // Propiedades de posición y tamaño
             posicion: {
-                x: grupoSeleccionado.left,
-                y: grupoSeleccionado.top
+                x: centroX,  // Centro X del grupo
+                y: centroY,  // Centro Y del grupo
+                left: grupoSeleccionado.left,    // Esquina superior izquierda (para cálculos)
+                top: grupoSeleccionado.top       // Esquina superior izquierda (para cálculos)
             },
             tamaño: {
                 anchura: grupoSeleccionado.width,
@@ -50,7 +56,7 @@ function copiarPropiedadesGrupo() {
 
         // Mostrar mensaje de confirmación
         var mensaje = "Propiedades copiadas exitosamente:\n\n" +
-                     "Posición: X=" + Math.round(propiedades.posicion.x) + ", Y=" + Math.round(propiedades.posicion.y) + "\n" +
+                     "Posición (centro): X=" + Math.round(propiedades.posicion.x) + ", Y=" + Math.round(propiedades.posicion.y) + "\n" +
                      "Tamaño: Anchura=" + Math.round(propiedades.tamaño.anchura) + ", Altura=" + Math.round(propiedades.tamaño.altura);
 
         if (propiedades.texto.encontrado) {
